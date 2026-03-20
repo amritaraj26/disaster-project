@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assignments & Notes</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header>
+    <div class="logo">Disaster Database</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="disaster.html">Disaster</a></li>
+            <li><a href="assignments.html" class="active">Assignments</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="learning.html">Learning</a></li>
+            <li><a href="community.html">Community</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="page-hero">
+    <h1>Assignments & Notes</h1>
+    <p>Structured academic resources for Disaster Management studies.</p>
+</section>
+<section class="search-section">
+    <input type="text" id="searchInput" placeholder="Search by title...">
+
+    <select id="filterSelect">
+        <option value="all">All Subjects</option>
+        <option value="Flood">Flood</option>
+        <option value="Earthquake">Earthquake</option>
+        <option value="Cyclone">Cyclone</option>
+    </select>
+</section>
+
+<!-- CONTENT GRID -->
+<section class="content-grid">
+
+    <div class="content-card" data-title="Flood Management Assignment" data-subject="Flood">
+        <h3>Flood Management Assignment</h3>
+        <p>Analysis of flood impact, mitigation strategies and policy framework.</p>
+        <a href="https://drive.google.com/file/d/1z7DDkJd74JypNGsN5cBVfbYp0g_PFcgW/preview" class="btn-read">Read</a>
+        <a href="https://drive.google.com/uc?export=download&id=1z7DDkJd74JypNGsN5cBVfbYp0g_PFcgW" class="btn-download">Download</a>
+    </div>
+
+    <div class="content-card" data-title="Earthquake Case Study" data-subject="Earthquake">
+        <h3>Earthquake Case Study</h3>
+        <p>Detailed study of Gujarat 2001 earthquake and response mechanism.</p>
+        <a href="https://drive.google.com/file/d/1E_KOlF5s-SMCdtm25CWHV268X6bOh3o5/preview" class="btn-read">Read</a>
+        <a href="https://drive.google.com/uc?export=download&id=1E_KOlF5s-SMCdtm25CWHV268X6bOh3o5" class="btn-download">Download</a>
+    </div>
+
+    <div class="content-card" data-title="Cyclone Disaster Management" data-subject="Cyclone">
+        <h3>Cyclone Preparedness Notes</h3>
+        <p>Evacuation planning, disaster response and recovery model.</p>
+        <a href="https://drive.google.com/file/d/1ErL171uKko6K054DNOVxTVND6mXsDMHu/preview" class="btn-read">Read</a>
+        <a href="https://drive.google.com/uc?export=download&id=1ErL171uKko6K054DNOVxTVND6mXsDMHu" class="btn-download">Download</a>
+    </div>
+
+    
+</section>
+<script>
+
+const searchInput = document.getElementById("searchInput");
+const filterSelect = document.getElementById("filterSelect");
+const cards = document.querySelectorAll(".content-card");
+
+function filterCards() {
+    const searchValue = searchInput.value.toLowerCase();
+    const filterValue = filterSelect.value;
+
+    cards.forEach(card => {
+        const title = card.getAttribute("data-title").toLowerCase();
+        const subject = card.getAttribute("data-subject");
+
+        const matchesSearch = title.includes(searchValue);
+        const matchesFilter = filterValue === "all" || subject === filterValue;
+
+        if (matchesSearch && matchesFilter) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+
+searchInput.addEventListener("input", filterCards);
+filterSelect.addEventListener("change", filterCards);
+
+</script>
+
+<footer class="footer">
+    <p>© 2026 Disaster Database | Built by Amrita Raj</p>
+</footer>
+
+</body>
+</html>

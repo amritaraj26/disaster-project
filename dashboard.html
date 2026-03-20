@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="dashboard-page">
+
+<div class="dashboard-container">
+
+    <h1 class="welcome-text">Welcome Back <span id="username"></span> 👋</h1>
+    <p class="subtitle">Manage your disaster resources & assignments easily.</p>
+
+    <div class="dashboard-cards">
+
+        <div class="dash-card">
+            <h3>📚 Assignments</h3>
+            <p>Add and manage academic work.</p>
+            <a href="assignments.html" class="dash-btn">Open</a>
+        </div>
+
+        <div class="dash-card">
+            <h3>🌍 Disaster Data</h3>
+            <p>Explore real-time disaster updates.</p>
+            <a href="disaster.html" class="dash-btn">View</a>
+        </div>
+
+        <div class="dash-card">
+            <h3>📖 Learning</h3>
+            <p>Access structured notes & resources.</p>
+            <a href="learning.html" class="dash-btn">Explore</a>
+        </div>
+
+        <div class="dash-card">
+            <h3>🚪 Logout</h3>
+            <p>Securely exit your dashboard.</p>
+            <a href="login.html" class="dash-btn logout">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+
+    if (name) {
+        document.getElementById("username").textContent = name;
+    }
+</script>
+
+</body>
+</html>

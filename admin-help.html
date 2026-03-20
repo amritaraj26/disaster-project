@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Help Requests - Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Disaster Database</div>
+</header>
+
+<section class="page-hero">
+    <h1>Help Requests</h1>
+    <p>People who need assistance</p>
+</section>
+
+<section class="content-grid" id="help-data">
+</section>
+
+<script>
+fetch("/help-data")
+.then(res => res.json())
+.then(data => {
+    const container = document.getElementById("help-data");
+
+    data.forEach(item => {
+        container.innerHTML += `
+        <div class="content-card">
+            <h3>${item.name}</h3>
+            <p><strong>Phone:</strong> ${item.phone}</p>
+            <p><strong>Message:</strong> ${item.message}</p>
+        </div>
+        `;
+    });
+});
+</script>
+
+</body>
+</html>

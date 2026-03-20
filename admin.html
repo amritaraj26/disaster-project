@@ -1,0 +1,40 @@
+<h2>Admin Panel</h2>
+
+<div id="admin-posts"></div>
+
+<script>
+
+async function loadAdminPosts(){
+
+const res = await fetch("/posts")
+const data = await res.json()
+
+const container=document.getElementById("admin-posts")
+
+container.innerHTML=""
+
+data.forEach((post,index)=>{
+
+container.innerHTML+=`
+
+<div style="border:1px solid gray;padding:10px;margin:10px">
+
+<h3>${post.title}</h3>
+
+<p>${post.description}</p>
+
+<p>Status: ${post.status}</p>
+
+<a href="/approve/${index}">Approve</a>
+
+</div>
+
+`
+
+})
+
+}
+
+loadAdminPosts()
+
+</script>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Community</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<section class="upload-section">
+
+<h2>📚 Share Disaster Knowledge</h2>
+
+<form class="upload-form" action="/upload" method="POST" enctype="multipart/form-data">
+
+<input type="email" name="email" placeholder="Enter your email" required>
+
+<input type="text" name="title" placeholder="Enter Title" required>
+
+<textarea name="description" placeholder="Write your content"></textarea>
+
+<select name="type">
+<option value="blog">Blog</option>
+<option value="document">Document</option>
+<option value="image">Image</option>
+</select>
+
+<input type="file" name="file">
+
+<button type="submit">🚀 Submit</button>
+
+</form>
+
+</section>
+
+
+<h2 class="community-title">📢 Community Posts</h2>
+
+<div id="posts-container"></div>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
