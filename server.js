@@ -15,7 +15,7 @@ app.use(express.static(path.join(__dirname)));
 app.use("/uploads", express.static("uploads"));
 
 // MongoDB Connect
-mongoose.connect("mongodb://127.0.0.1:27017/disasterDB")
+mongoose.connect("mongodb+srv://amritaraj:amrita%40123@cluster0.6llqrt3.mongodb.net/disasterDB")
 .then(() => console.log("MongoDB Connected"))
 .catch(err => console.log(err));
 
